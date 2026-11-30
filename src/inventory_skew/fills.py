@@ -19,13 +19,14 @@ def fill_intensity(delta: np.ndarray | float, A: float, k: float) -> np.ndarray:
     Works element-wise on arrays (one delta per Monte Carlo path).
     Raises ValueError if A < 0 or k <= 0.
     """
-    if A<0:
+    if A < 0:
         raise ValueError
-    if k<=0:
+    if k <= 0:
         raise ValueError
     delta = np.asarray(delta, dtype=float)
     lambda_d = A * np.exp(-k * delta)
     return lambda_d
+
 
 def fill_probability(
     delta: np.ndarray | float, A: float, k: float, dt: float
@@ -43,6 +44,7 @@ def fill_probability(
     lambda_d = fill_intensity(delta, A, k)
     p_fill = -np.expm1(-lambda_d * dt)
     return p_fill
+
 
 def sample_fills(
     delta: np.ndarray | float,
