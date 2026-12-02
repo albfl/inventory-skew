@@ -14,6 +14,8 @@ This is a learning project: a toy model with explicit assumptions, not a trading
 strategy. The [limitations](#limitations) section lists what a real desk would do
 differently.
 
+Built with Claude as a tutor and reviewer. I wrote the core modules (price, fills, strategies, simulator, metrics, experiment script), with Claude reviewing code and explaining market making concepts. I used Claude to write the test suites, the plotting script and the first draft of this README.
+
 ![One simulated session](docs/figures/example_path.png)
 
 *One simulated session. The market maker quotes a bid and an ask around the
